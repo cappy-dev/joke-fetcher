@@ -29,7 +29,20 @@ Run `make` to build the project.
 
 ## Usage
 
-run `./joke-fetcher` to run the project (interactive prompts for category and offensive filter).
+Run `./joke-fetcher` with no arguments to choose the category and offensive filter from interactive prompts.
+
+Pass any option to skip the prompts:
+
+```
+./joke-fetcher --category Programming
+./joke-fetcher --category Pun --offensive
+```
+
+* `--category CATEGORY`: set the joke category (default: `Any`)
+* `--offensive`: enable offensive jokes (off by default)
+* `-h`, `--help`: show the help message
+
+A missing `--category` value or an unknown option prints an error and exits with status 1.
 
 ### Options
 
@@ -47,7 +60,7 @@ There are 7 joke categories:
 
 #### Offensive
 
-Decide if you want to get offensive jokes (off by default).
+Decide if you want to get offensive jokes (off by default). Pass `--offensive` or answer `1` at the prompt.
 
 > **The API has some crazy offensive jokes. You have been warned.**
 

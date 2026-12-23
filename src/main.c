@@ -3,28 +3,51 @@
 #include <curl/curl.h>
 #include <string.h>
 
+static void print_usage(FILE *stream, const char *program) {
+  fprintf(stream,
+          "Usage: %s [OPTIONS]\n\n"
+          "Run without options to choose interactively.\n\n"
+          "Options:\n"
+          "  --category CATEGORY  Set joke category (default: Any)\n"
+          "                       Categories: Any, Programming, Misc, Dark, "
+          "Pun, Spooky, Christmas\n"
+          "  --offensive          Enable offensive jokes (off by default)\n"
+          "  -h, --help           Show this help message\n",
+          program);
+}
+
 int main(int argc, char *argv[]) {
 
   printVersion();
 
-  // default values
   int offensive = 0;
   const char *category = "Any";
 
-  // parse command line arguments
+  if (argc <= 1) {
+    category = return_category();
+    if (category == NULL) {
+      return 1;
+    }
+    offensive = isOffensive();
+  }
+
   for (int i = 1; i < argc; i++) {
     if (strcmp(argv[i], "--offensive") == 0) {
       offensive = 1;
-    } else if (strcmp(argv[i], "--category") == 0 && i + 1 < argc) {
+    } else if (strcmp(argv[i], "--category") == 0) {
+      if (i + 1 >= argc || argv[i + 1][0] == '-' || argv[i + 1][0] == '\0') {
+        fprintf(stderr, "Error: --category requires a value.\n\n");
+        print_usage(stderr, argv[0]);
+        return 1;
+      }
       category = argv[++i];
     } else if (strcmp(argv[i], "-h") == 0 || strcmp(argv[i], "--help") == 0) {
-      printf("Usage: %s [OPTIONS]\n\n", argv[0]);
-      printf("Options:\n");
-      printf("  --offensive        Enable offensive jokes (off by default)\n");
-      printf("  --category CATEGORY  Set joke category (default: Any)\n");
-      printf("                     Categories: Any, Programming, Misc, Dark, Pun, Spooky, Christmas\n");
-      printf("  -h, --help         Show this help message\n");
+      print_usage(stdout, argv[0]);
       return 0;
+    } else {
+      fprintf(stderr, "Error: unknown option '%s'.\n\n", argv[i]);
+      print_usage(stderr, argv[0]);
+      return 1;
     }
   }
 
