@@ -42,7 +42,7 @@ Pass any option to skip the prompts:
 * `--offensive`: enable offensive jokes (off by default)
 * `-h`, `--help`: show the help message
 
-A missing `--category` value or an unknown option prints an error and exits with status 1.
+A missing or unknown `--category` value or an unknown option prints an error and exits with status 1.
 
 ### Options
 

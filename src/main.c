@@ -2,6 +2,7 @@
 #include "utils.h"
 #include <curl/curl.h>
 #include <string.h>
+#include <strings.h>
 
 static void print_usage(FILE *stream, const char *program) {
   fprintf(stream,
@@ -14,6 +15,18 @@ static void print_usage(FILE *stream, const char *program) {
           "  --offensive          Enable offensive jokes (off by default)\n"
           "  -h, --help           Show this help message\n",
           program);
+}
+
+static const char *find_category(const char *name) {
+  static const char *const categories[] = {
+      "Any", "Programming", "Misc", "Dark", "Pun", "Spooky", "Christmas"};
+
+  for (size_t i = 0; i < sizeof(categories) / sizeof(categories[0]); i++) {
+    if (strcasecmp(name, categories[i]) == 0) {
+      return categories[i];
+    }
+  }
+  return NULL;
 }
 
 int main(int argc, char *argv[]) {
@@ -40,7 +53,12 @@ int main(int argc, char *argv[]) {
         print_usage(stderr, argv[0]);
         return 1;
       }
-      category = argv[++i];
+      category = find_category(argv[++i]);
+      if (category == NULL) {
+        fprintf(stderr, "Error: unknown category '%s'.\n\n", argv[i]);
+        print_usage(stderr, argv[0]);
+        return 1;
+      }
     } else if (strcmp(argv[i], "-h") == 0 || strcmp(argv[i], "--help") == 0) {
       print_usage(stdout, argv[0]);
       return 0;
